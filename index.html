@@ -1,0 +1,81 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>پنل پیشرفت من</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><style>
+@font-face{font-family:B;src:url(body.ttf);font-weight:100 900}@font-face{font-family:H;src:url(head.ttf)}@font-face{font-family:W;src:url(hand.otf)}
+:root{--bg:#000;--c:#111614;--t:#d6e2dd;--m:#8aa097;--a:#ff6a45;--g:#3fc594;--l:#26322e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.8 B,Tahoma;padding:env(safe-area-inset-top) 14px 90px}
+h1,h2{font-family:H,B;font-weight:400;margin:14px 0 8px}h1{font-size:26px}h2{font-size:19px}
+.card{background:var(--c);border-radius:14px;padding:6px 14px;margin:10px 0}.boss{font:21px/1.7 W,B;color:var(--a)}
+label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--l)}label:last-child{border:0}
+input,textarea,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:8px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--g)}textarea,.w{width:100%;margin:4px 0}button{background:#173d2f;border-color:var(--g)}label{flex-wrap:wrap}
+progress{width:100%;height:10px;accent-color:var(--g)}small{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:8px 0}.grid i{aspect-ratio:1;border-radius:5px;background:var(--l);font:normal 10px/2.4 B;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--m);font-size:12px}nav button.on{color:var(--a);font-weight:800}
+
+:root{--a:#5dea4a;--g:#5dea4a;--c:#0f1110;--l:#2a2f2c;--t:#f0f4f1;--m:#a0aaa4}
+body{background:linear-gradient(155deg,#1c1f1d 0,#000 22%) #000;padding-bottom:110px}
+.card{border:1px solid var(--l);border-radius:20px;background:linear-gradient(145deg,#1a1d1b,#0a0b0a 70%);box-shadow:0 8px 20px #000,inset 0 -1px #5dea4a66}
+header{text-align:center}header h1{margin:8px 0 0;font-size:32px}header b,h2{color:var(--t)}header b{color:var(--a);font-weight:400}header small{letter-spacing:0}
+.hero{display:flex;align-items:center;gap:12px;padding:18px;border-color:#5dea4a88;box-shadow:0 0 18px #5dea4a33}.hero div:first-child{flex:1}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(#0c0e0d 58%,#0000 59%),conic-gradient(var(--a) calc(var(--p)*1%),#2b2f2d 0)}.ring b{font:28px H,B}
+#v label:has([type=checkbox]){border:1px solid var(--l);border-radius:14px;padding:10px 12px;margin:8px 0;flex-wrap:nowrap}
+#v input[type=checkbox]{appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--m);border-radius:50%;padding:0;margin:0}
+#v input[type=checkbox]:checked{background:var(--a);border-color:var(--a);box-shadow:0 0 10px var(--a),inset 0 0 0 4px #0c0e0d}
+label:has(:checked){border-color:#5dea4a88!important}label span.ic{margin-inline-start:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:12px 4px;font-size:12px}.stats div+div{border-inline-start:1px solid var(--l)}.stats b{display:block;font-size:19px;color:var(--a)}
+.quote{text-align:center;font:28px/1.6 W,B;padding:14px}.quote b{display:block;color:var(--a);font-weight:400}
+button{border-radius:14px}nav{border-top:1px solid var(--l);border-radius:24px 24px 0 0;background:#0b0c0b}nav button{display:grid;justify-items:center}nav button.on{color:var(--a);text-shadow:0 0 10px var(--a)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><main id="v"></main><nav id="n"></nav><script>
+const K='panel30',$=s=>document.querySelector(s);
+let S={start:null,d:{},ideas:{t:[],y:[],e:[]},cl:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('ذخیره نشد! حافظه مرورگر را بررسی کن')}};
+const key=(x=new Date())=>[x.getFullYear(),x.getMonth()+1,x.getDate()].join('-'),num=k=>{let[a,b,c]=k.split('-');return Date.UTC(a,b-1,c)/864e5};
+if(!S.start){S.start=key();save()}
+const today=key(),day=num(today)-num(S.start)+1,w=Math.min(3,Math.floor((day-1)/7));
+let cur=today;const yk=key(new Date(Date.now()-864e5)),T=()=>S.d[cur]||(S.d[cur]={}),fa=n=>Number(n).toLocaleString('fa-IR');
+const wake=['۹:۰۰','۸:۳۰','۸:۰۰','۷:۳۰'][w],bed=['۰۰:۳۰','۰۰:۱۵','۰۰:۰۰','۲۳:۳۰'][w],deep=[30,45,60,75][w],cap=[3,2.5,2,1.5][w];
+const daily=[['wake',`ساعت ${wake} بیدار شدم`],['move','۱۰ دقیقه حرکت تند'],['deep',`${fa(deep)} دقیقه کار عمیق (قبل از مغازه، گوشی دور)`],['recall','۵ دقیقه توضیح از حفظ'],['bed',`ساعت ${bed} گوشی کنار`]];
+const trade=[['r1','دلیل ورود را قبلش نوشتم'],['r2','حد ضرر گذاشتم'],['r3','ریسک حداکثر ۱٪ سرمایه'],['r4','فقط دو نوبت ۲۰ دقیقه‌ای چارت دیدم'],['r5','پول جدید اضافه نکردم']];
+const chk=a=>'<div class="card">'+a.map(([k,t])=>`<label><input type="checkbox" data-k="${k}" ${T()[k]?'checked':''}>${t}</label>`).join('')+'</div>';
+const sum=k=>Object.values(S.d).reduce((s,x)=>s+(+x[k]||0),0);
+const bar=(t,v,m)=>`<div>${t}: ${fa(v)} از ${fa(m)}<progress max="${m}" value="${v}"></progress></div>`;
+const count=(k,t)=>`<label>${t}<input class="w" type="number" min="0" inputmode="decimal" data-k="${k}" value="${T()[k]??''}"></label>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const ideas=(g,ph)=>`<h2>بانک ایده</h2><textarea id="i" placeholder="${ph}"></textarea><button data-add="${g}">ثبت ایده</button>`+S.ideas[g].map((x,i)=>`<div class="card"><label><select data-st="${g}:${i}">${['ایده','در حال ساخت','منتشر شد'].map((o,j)=>`<option value="${j}" ${x.s==j?'selected':''}>${o}</option>`).join('')}</select><span style="flex:1">${esc(x.x)}</span><button data-del="${g}:${i}">حذف</button></label></div>`).join('');
+function boss(){let t=S.d[today]||{},y=S.d[key(new Date(Date.now()-864e5))],n=daily.filter(a=>t[a[0]]).length;
+if(day>1&&!y?.deep&&!t.deep)return 'دیروز کار عمیق نکردی. امروز بهانه قبول نیست، همین الان تایمر بزن!';
+if(t.broke)return 'قانون ترید شکست. ۴۸ ساعت فقط دمو. بحث هم نداریم.';
+if(+t.screen>cap)return 'از سقف اسکرول رد شدی. گوشی رو بذار تو اون یکی اتاق. الان!';
+return n==5?'امروز کامل بود. فردا هم همین.':n?`${fa(5-n)} کار مونده. تمومش نکردی نخواب.`:'پاشو! هنوز هیچی تیک نخورده 😤'}
+const due=()=>S.cl.filter(c=>c.date&&c.s<2&&num(c.date)<=num(today));
+const report=()=>{let h='';for(let n=0;n<=w||n<=Math.floor((day-1)/7);n++){let a=Object.entries(S.d).filter(([k])=>Math.floor((num(k)-num(S.start))/7)==n).map(x=>x[1]),f=k=>a.reduce((s,x)=>s+(+x[k]||0),0),c=k=>a.filter(x=>x[k]).length,sc=a.filter(x=>x.screen);
+h+=`<div class="card"><b>هفته ${fa(n+1)}</b><br>کار عمیق: ${fa(c('deep'))} روز<br>میانگین اسکرول: ${sc.length?fa((f('screen')/sc.length).toFixed(1))+' ساعت':'ثبت نشده'}<br>ترید: ${fa(f('trades'))} معامله، شکستن قانون ${fa(c('broke'))} روز<br>جمع درصدهای سود/ضرر: <bdi>${fa(f('pl'))}</bdi><br>پست ${fa(f('post'))}، پیام ${fa(f('msg'))}، پیشنهاد ${fa(f('offer'))}</div>`}return h};
+const clients=()=>`<h2>مشتری‌ها</h2><input class="w" id="cn" placeholder="اسم مشتری یا کسب‌وکار"><label>تاریخ پیگیری<input type="date" id="cd"></label><button id="ac">ثبت مشتری</button>`+S.cl.map((c,i)=>`<div class="card"><b>${esc(c.n)}</b>${due().includes(c)?' <b style="color:var(--a)">وقت پیگیریه!</b>':''}<label><select data-cs="${i}">${['پیام دادم','در حال مذاکره','مشتری شد','رد کرد'].map((o,j)=>`<option value="${j}" ${c.s==j?'selected':''}>${o}</option>`).join('')}</select><input type="date" data-cd="${i}" value="${esc(c.date||'')}"><button data-rm="${i}">حذف</button></label></div>`).join('');
+const I=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const IC={wake:'M12 3v3M4 18h16M7 18a5 5 0 0110 0M4 9l2 2M20 9l-2 2',move:'M3 12h4l3-8 4 16 3-8h4',deep:'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 2',recall:'M3 5h6a3 3 0 013 3v12a3 3 0 00-3-2H3zM21 5h-6a3 3 0 00-3 3v12a3 3 0 013-2h6z',bed:'M3 6v13M3 15h18v4M7 11h10a4 4 0 014 4'};
+const hero=()=>{let p=Math.min(100,Math.round(day/30*100));return `<header><h1>رشد <b>شخصی</b></h1><small>یاد بگیر • بساز • بهتر شو</small></header><div class="card hero"><div><h2>هدف ۳۰ روزه</h2><small>دیجی یاس رو راه بنداز و هر روز یه قدم جلو برو!</small></div><div class="ring" style="--p:${p}"><b>${fa(p)}٪</b><small>${fa(Math.min(day,30))} از ۳۰ روز</small></div></div>`};
+const stats=()=>`<h2>آمار سریع</h2><div class="card stats"><div><b>${fa(sum('post'))}</b>پست</div><div><b>${fa(sum('msg'))}</b>پیام</div><div><b>${fa(S.ideas.t.length+S.ideas.y.length+S.ideas.e.length)}</b>ایده</div><div><b>${fa(deep)}</b>دقیقه تمرکز</div></div><div class="card quote">قدم‌های کوچیک…<b>تغییرهای بزرگ!</b></div>`;
+const V={
+h:()=>{let g='';for(let i=0;i<30;i++){let k=key(new Date((num(S.start)+i)*864e5+432e5)),n=daily.filter(a=>S.d[k]?.[a[0]]).length;g+=`<i style="${n?`background:color-mix(in srgb,var(--g) ${n*20}%,var(--l))`:''};${i+1==day?'outline:2px solid var(--a)':''}">${fa(i+1)}</i>`}
+let c=k=>Object.values(S.d).filter(x=>x[k]).length;
+return `${hero()}<div class="card boss">${boss()}</div>${due().length?`<div class="card boss">${fa(due().length)} مشتری منتظر پیگیریه!</div>`:''}<h2>${cur==today?'امروز':'دیروز'}</h2>${chk(daily).replace(/data-k="(\w+)"([^>]*)>([^<]*)/g,(m,k,a,t)=>`data-k="${k}"${a}>${t}<span class="ic">${I(IC[k])}</span>`)}<div class="card">${count('screen',`اینستا+یوتوب (ساعت، سقف ${fa(cap)})`)}</div>${stats()}<h2>پیشرفت</h2><div class="card">${bar('روز کار عمیق',c('deep'),24)}${bar('شب گوشی کنار',c('bed'),22)}${bar('پست دیجی یاس',sum('post'),15)}${bar('پیام به مشتری',sum('msg'),40)}${bar('پیشنهاد قیمت',sum('offer'),3)}<div class="grid">${g}</div></div><h2>گزارش هفتگی</h2>${report()}<button id="ex">دانلود پشتیبان</button> <label>بازیابی پشتیبان<input type="file" id="im" accept=".json" class="w"></label>`},
+t:()=>`<h1>ترید</h1><h2>چک‌لیست قبل و بعد معامله</h2>${chk(trade)}${chk([['broke','امروز قانونم را شکستم']])}<div class="card">${count('trades','تعداد معامله')}${count('pl','سود/ضرر ٪')}</div><textarea data-k="note" placeholder="ژورنال: چرا وارد شدم، چه حسی داشتم">${esc(T().note||'')}</textarea>${ideas('t','ایده یا ستاپ ترید')}`,
+y:()=>`<h1>دیجی یاس</h1><div class="card">${count('post','پست امروز')}${count('msg','پیام امروز')}${count('offer','پیشنهاد قیمت')}</div>${chk([['y1','قلاب ۳ ثانیه اول نوشتم'],['y2','ساخت و ادیت'],['y3','منتشر کردم و کامنت‌ها را جواب دادم']])}${clients()}${ideas('y','مثلاً: قبل و بعد منوی دیجیتال')}`,
+e:()=>`<h1>پیج زبان</h1><div class="card">فعلاً سبک: هفته‌ای یک شورت. تمرکز اصلی دیجی یاس است.${count('en','ویدیوی منتشرشده امروز')}${count('views','ویو آن')}</div>${bar('کل ویدیوها',sum('en'),4)}${chk([['e1','قلاب اول ویدیو قوی است'],['e2','ویدیوی قبلی را بررسی کردم']])}${ideas('e','ایده ویدیوی زبان')}`};
+let p='h';function draw(){$('#v').innerHTML=(day>1?`<button data-day>${cur==today?'ویرایش دیروز':'برگشت به امروز'}</button>`:'')+V[p]();$('#n').innerHTML=[['h','خانه','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['t','ترید','M6 4v16M4 8h4v7H4zM17 3v17M15 6h4v9h-4z'],['y','دیجی یاس','M3 5h18v12H3zM8 21h8M12 17v4'],['e','زبان','M3 6h18v12H3zM10 9l5 3-5 3z']].map(([k,t,d])=>`<button data-p="${k}" class="${k==p?'on':''}">${I(d)}${t}</button>`).join('')}
+addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+if(d.day!==undefined){cur=cur==today?yk:today;draw();return}
+if(b.id=='ac'){let n=$('#cn').value.trim();if(!n)return;S.cl.unshift({n,date:$('#cd').value,s:0})}
+else if(d.rm){if(!confirm('حذف شود؟'))return;S.cl.splice(d.rm,1)}
+else if(d.p){p=d.p;scrollTo(0,0)}else if(d.add){let x=$('#i').value.trim();if(!x)return;S.ideas[d.add].unshift({x,s:0})}
+else if(d.del){if(!confirm('حذف شود؟'))return;let[g,i]=d.del.split(':');S.ideas[g].splice(i,1)}
+else if(b.id=='ex'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='panel-backup.json';a.click();return}else return;save();draw()});
+addEventListener('change',async e=>{let t=e.target,d=t.dataset;
+if(t.id=='im'){try{let j=JSON.parse(await t.files[0].text());if(!j.start||!j.d||!j.ideas)throw 0;S=j;save();location.reload()}catch(x){alert('فایل پشتیبان درست نیست')}return}
+if(d.cs){S.cl[d.cs].s=+t.value}else if(d.cd){S.cl[d.cd].date=t.value}
+else if(d.st){let[g,i]=d.st.split(':');S.ideas[g][i].s=+t.value}else if(d.k){T()[d.k]=t.type=='checkbox'?t.checked:t.value}else return;save();draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!=today)location.reload()});
+draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
