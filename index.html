@@ -1,10 +1,9 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>پنل پیشرفت من</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><style>
-@font-face{font-family:B;src:url(body.ttf);font-weight:100 900}@font-face{font-family:H;src:url(head.ttf)}@font-face{font-family:W;src:url(hand.otf)}
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Personal Growth</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><style>
+@font-face{font-family:B;src:url(body.ttf);font-weight:100 900}@font-face{font-family:H;src:url(head.ttf)}@font-face{font-family:W;src:url(coach.ttf)}
 :root{--bg:#000;--c:#111614;--t:#d6e2dd;--m:#8aa097;--a:#ff6a45;--g:#3fc594;--l:#26322e;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.8 B,Tahoma;padding:env(safe-area-inset-top) 14px 90px}
 h1,h2{font-family:H,B;font-weight:400;margin:14px 0 8px}h1{font-size:26px}h2{font-size:19px}
-.card{background:var(--c);border-radius:14px;padding:6px 14px;margin:10px 0}.boss{font:21px/1.7 W,B;color:var(--a)}
+.card{background:var(--c);border-radius:14px;padding:6px 14px;margin:10px 0}.boss{font:17px/1.9 W,B;color:var(--a)}
 label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--l)}label:last-child{border:0}
 input,textarea,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:8px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--g)}textarea,.w{width:100%;margin:4px 0}button{background:#173d2f;border-color:var(--g)}label{flex-wrap:wrap}
@@ -24,58 +23,88 @@ header{text-align:center}header h1{margin:8px 0 0;font-size:32px}header b,h2{col
 #v input[type=checkbox]:checked{background:var(--a);border-color:var(--a);box-shadow:0 0 10px var(--a),inset 0 0 0 4px #0c0e0d}
 label:has(:checked){border-color:#5dea4a88!important}label span.ic{margin-inline-start:auto}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:12px 4px;font-size:12px}.stats div+div{border-inline-start:1px solid var(--l)}.stats b{display:block;font-size:19px;color:var(--a)}
-.quote{text-align:center;font:28px/1.6 W,B;padding:14px}.quote b{display:block;color:var(--a);font-weight:400}
+.quote{text-align:center;font:22px/1.7 W,B;padding:14px}.quote b{display:block;color:var(--a);font-weight:400}
 button{border-radius:14px}nav{border-top:1px solid var(--l);border-radius:24px 24px 0 0;background:#0b0c0b}nav button{display:grid;justify-items:center}nav button.on{color:var(--a);text-shadow:0 0 10px var(--a)}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-</style></head><body><main id="v"></main><nav id="n"></nav><script>
+
+.f{display:block;margin:8px 0;font-size:13px;color:var(--m)}.f input,.f select,.f textarea{width:100%;color:var(--t)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.red{color:#ff5c5c;border-color:#ff5c5c}.wide{width:100%;margin:10px 0}#toast{position:fixed;top:40%;left:50%;transform:translateX(-50%);background:#173d2f;border:1px solid var(--a);padding:10px 24px;border-radius:14px;display:none;z-index:9}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;padding:10px 6px}.cal span{border-radius:8px;line-height:1.3;padding:4px 0}.cal small{display:block;font-size:10px}.cal .on{background:#173d2f;border:1px solid var(--a)}
+</style></head><body><main id="v"></main><div id="toast"></div><nav id="n"></nav><script>
 const K='panel30',$=s=>document.querySelector(s);
-let S={start:null,d:{},ideas:{t:[],y:[],e:[]},cl:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('ذخیره نشد! حافظه مرورگر را بررسی کن')}};
-const key=(x=new Date())=>[x.getFullYear(),x.getMonth()+1,x.getDate()].join('-'),num=k=>{let[a,b,c]=k.split('-');return Date.UTC(a,b-1,c)/864e5};
-if(!S.start){S.start=key();save()}
-const today=key(),day=num(today)-num(S.start)+1,w=Math.min(3,Math.floor((day-1)/7));
-let cur=today;const yk=key(new Date(Date.now()-864e5)),T=()=>S.d[cur]||(S.d[cur]={}),fa=n=>Number(n).toLocaleString('fa-IR');
-const wake=['۹:۰۰','۸:۳۰','۸:۰۰','۷:۳۰'][w],bed=['۰۰:۳۰','۰۰:۱۵','۰۰:۰۰','۲۳:۳۰'][w],deep=[30,45,60,75][w],cap=[3,2.5,2,1.5][w];
-const daily=[['wake',`ساعت ${wake} بیدار شدم`],['move','۱۰ دقیقه حرکت تند'],['deep',`${fa(deep)} دقیقه کار عمیق (قبل از مغازه، گوشی دور)`],['recall','۵ دقیقه توضیح از حفظ'],['bed',`ساعت ${bed} گوشی کنار`]];
-const trade=[['r1','دلیل ورود را قبلش نوشتم'],['r2','حد ضرر گذاشتم'],['r3','ریسک حداکثر ۱٪ سرمایه'],['r4','فقط دو نوبت ۲۰ دقیقه‌ای چارت دیدم'],['r5','پول جدید اضافه نکردم']];
-const chk=a=>'<div class="card">'+a.map(([k,t])=>`<label><input type="checkbox" data-k="${k}" ${T()[k]?'checked':''}>${t}</label>`).join('')+'</div>';
-const sum=k=>Object.values(S.d).reduce((s,x)=>s+(+x[k]||0),0);
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const now=()=>new Date(Date.now()-144e5),key=(x=now())=>[x.getFullYear(),x.getMonth()+1,x.getDate()].join('-'),num=k=>{let[a,b,c]=k.split('-');return Date.UTC(a,b-1,c)/864e5};
+const today=key();
+function fix(){S.start=S.start||today;S.d=S.d||{};S.ideas=S.ideas||{};S.tr=S.tr||[];S.goal=S.goal||{};S.draft=S.draft||{};S.cap=S.cap||'';
+for(let g of ['t','y','e'])S.ideas[g]=S.ideas[g]||[];
+for(let g of ['y','e'])S.ideas[g]=S.ideas[g].map(x=>x.x!==undefined?{title:x.x,s:x.s,type:'short'}:x)}
+fix();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('ذخیره نشد!')}};save();
+const day=num(today)-num(S.start)+1,w=Math.max(0,Math.min(3,Math.floor((day-1)/7)));
+const T=()=>S.d[today]||(S.d[today]={});
+const en=s=>String(s??'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.'),n=s=>parseFloat(en(s))||0;
+const fa=x=>Number(x).toLocaleString('fa-IR',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const gw=()=>S.goal.wake||['09:00','08:30','08:00','07:30'][w],gs=()=>S.goal.sleep||['00:30','00:00','23:30','23:00'][w],deep=[30,45,60,75][w],cap=[3,2.5,2,1.5][w];
+const slept=x=>{if(!x?.st||!x?.wt)return 0;let m=t=>{let[h,i]=t.split(':');return h*60+ +i};return((m(x.wt)-m(x.st)+1440)%1440)/60};
+const inp=(b,v,label,type='text',extra='')=>`<label class="f">${label}<input data-b="${b}" type="${type}" value="${esc(v)}" ${type=='text'?extra:''}></label>`;
+const numI=(b,v,label)=>inp(b,v,label,'text','inputmode="decimal"');
+const area=(b,v,label)=>`<label class="f">${label}<textarea data-b="${b}">${esc(v)}</textarea></label>`;
+const sel=(b,v,label,o)=>`<label class="f">${label}<select data-b="${b}">${o.map(([a,t])=>`<option value="${a}" ${String(v??'')==a?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const tick=(b,v,t)=>`<label><input type="checkbox" data-b="${b}" ${v?'checked':''}>${t}</label>`;
+const SAVE='<button class="wide" data-save>ثبت ✓</button>';
+const fit=()=>n(T().pull)>=10||n(T().push)>=10;
+const stop=()=>{let a=S.tr.filter(t=>t.res&&t.closed==today).sort((x,y)=>x.ct-y.ct);if(a.filter(t=>t.res=='l').length>=2)return '۲ استاپ خوردی. امروز دیگه معامله ممنوع.';if(a.some((t,i)=>i&&t.res=='w'&&a[i-1].res=='w'))return '۲ سود پشت هم گرفتی. امروز دیگه معامله ممنوع.';return ''};
+const risk=d=>n(S.cap)&&n(d.entry)&&n(d.sl)?n(d.amt)*n(d.lev)*Math.abs(n(d.entry)-n(d.sl))/n(d.entry)/n(S.cap)*100:0;
+const riskText=()=>{let r=risk(S.draft);return !r?'ریسک واقعی: سرمایه، مبلغ، اهرم، ورود و حد ضرر را پر کن':`ریسک واقعی: ${fa(r)}٪ از سرمایه${r>1?' ⛔ بیشتر از سقف ۱٪':''}`};
+const CHK=[['tv','چارت را در TradingView چک کردم'],['why','دلیل ورود دارم'],['ok','تأییدیه دیدم'],['slok','حد ضرر را نسبت به سرمایه و اهرم تنظیم کردم'],['levok','نسبت اهرم به سرمایه را رعایت کردم']];
+const stats=(a,t)=>{let W=a.filter(x=>x.res=='w'),L=a.filter(x=>x.res=='l'),bad=a.filter(x=>!x.full),s=v=>v.reduce((p,x)=>p+(x.res=='l'?-1:x.res=='w'?1:0)*Math.abs(n(x.pct)),0);
+return `<div class="card"><b>${t}</b><br>${fa(a.length)} معامله: ${fa(W.length)} سود، ${fa(L.length)} ضرر، ${fa(a.length-W.length-L.length)} سربه‌سر<br>درصد برد: ${fa(a.length?W.length/a.length*100:0)}٪<br>برآیند: <bdi>${fa(s(a))}٪</bdi><br>میانگین سود ${fa(W.length?s(W)/W.length:0)}٪ ، ضرر ${fa(L.length?-s(L)/L.length:0)}٪<br>چک‌لیست ناقص: ${fa(bad.length)} معامله، برآیند <bdi>${fa(s(bad))}٪</bdi></div>`};
+function trade(){let d=S.draft,no=!fit()?'🔒 قفل است. اول حداقل ۱۰ بارفیکس یا ۱۰ شنا برو و در خانه ثبت کن.':stop()?'⛔ '+stop():'';
+let form=no?`<div class="card red">${no}</div>`:`<h2>معامله جدید</h2><div class="card">${numI('cap',S.cap,'کل سرمایه')}<div class="two">${inp('draft.sym',d.sym,'نماد')}${sel('draft.dir',d.dir,'جهت',[['L','لانگ'],['S','شورت']])}${numI('draft.entry',d.entry,'قیمت ورود')}${numI('draft.sl',d.sl,'حد ضرر')}${numI('draft.tp',d.tp,'حد سود')}${numI('draft.amt',d.amt,'مبلغ ورود')}${numI('draft.lev',d.lev,'اهرم')}${numI('draft.rp',d.rp,'درصد ریسک من')}</div>${CHK.map(([k,t])=>tick('draft.'+k,d[k],t)+(k=='why'?area('draft.reason',d.reason,'دلیلش چی بود؟'):'')).join('')}${sel('draft.feel',d.feel,'احساس موقع ورود',[['آروم','آروم'],['FOMO','ترس از جاموندن'],['جبران','جبران ضرر']])}<p id="rk">${riskText()}</p><button class="wide" id="addT">ثبت معامله</button></div>`;
+let list=S.tr.slice().reverse().slice(0,20).map(t=>{let i=S.tr.indexOf(t);return `<div class="card"><b>${esc(t.sym)}</b> ${t.dir=='S'?'شورت':'لانگ'} • اهرم ${esc(t.lev)} • ${esc(t.amt)}${t.full?'':' <b class="red">ناقص</b>'}<br><small>${esc(t.reason)}</small>${t.res?`<br>${{w:'سود',l:'ضرر',b:'سربه‌سر'}[t.res]} ${esc(t.pct)}٪ • ${esc(t.lesson)}`:`<div class="two">${sel(`tr.${i}.r`,t.r,'نتیجه',[['','باز است'],['w','سود'],['l','ضرر'],['b','سربه‌سر']])}${numI(`tr.${i}.pct`,t.pct,'چند ٪ سرمایه')}</div>${inp(`tr.${i}.lesson`,t.lesson,'درس این معامله')}<button class="wide" data-close="${i}">ثبت نتیجه</button>`}</div>`}).join('');
+let done=S.tr.filter(t=>t.res).sort((a,b)=>a.ct-b.ct);
+return `<h1>ترید</h1><div class="card">⛔ ۲ استاپ یا ۲ سود پشت هم در یک روز = توقف</div>${form}<h2>برآیند</h2>${stats(done.slice(-10),'۱۰ معامله آخر')}${stats(done,'کل معاملات')}<h2>معاملات</h2>${list}<h2>ایده ترید</h2><textarea id="ti"></textarea><button class="wide" id="addI">ثبت ایده</button>${S.ideas.t.map(x=>`<div class="card">${esc(x.x)}</div>`).join('')}`}
+const pub=(g,type)=>S.ideas[g].filter(x=>x.s==2&&(!type||x.type==type)).length;
 const bar=(t,v,m)=>`<div>${t}: ${fa(v)} از ${fa(m)}<progress max="${m}" value="${v}"></progress></div>`;
-const count=(k,t)=>`<label>${t}<input class="w" type="number" min="0" inputmode="decimal" data-k="${k}" value="${T()[k]??''}"></label>`;
-const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const ideas=(g,ph)=>`<h2>بانک ایده</h2><textarea id="i" placeholder="${ph}"></textarea><button data-add="${g}">ثبت ایده</button>`+S.ideas[g].map((x,i)=>`<div class="card"><label><select data-st="${g}:${i}">${['ایده','در حال ساخت','منتشر شد'].map((o,j)=>`<option value="${j}" ${x.s==j?'selected':''}>${o}</option>`).join('')}</select><span style="flex:1">${esc(x.x)}</span><button data-del="${g}:${i}">حذف</button></label></div>`).join('');
-function boss(){let t=S.d[today]||{},y=S.d[key(new Date(Date.now()-864e5))],n=daily.filter(a=>t[a[0]]).length;
-if(day>1&&!y?.deep&&!t.deep)return 'دیروز کار عمیق نکردی. امروز بهانه قبول نیست، همین الان تایمر بزن!';
-if(t.broke)return 'قانون ترید شکست. ۴۸ ساعت فقط دمو. بحث هم نداریم.';
-if(+t.screen>cap)return 'از سقف اسکرول رد شدی. گوشی رو بذار تو اون یکی اتاق. الان!';
-return n==5?'امروز کامل بود. فردا هم همین.':n?`${fa(5-n)} کار مونده. تمومش نکردی نخواب.`:'پاشو! هنوز هیچی تیک نخورده 😤'}
-const due=()=>S.cl.filter(c=>c.date&&c.s<2&&num(c.date)<=num(today));
-const report=()=>{let h='';for(let n=0;n<=w||n<=Math.floor((day-1)/7);n++){let a=Object.entries(S.d).filter(([k])=>Math.floor((num(k)-num(S.start))/7)==n).map(x=>x[1]),f=k=>a.reduce((s,x)=>s+(+x[k]||0),0),c=k=>a.filter(x=>x[k]).length,sc=a.filter(x=>x.screen);
-h+=`<div class="card"><b>هفته ${fa(n+1)}</b><br>کار عمیق: ${fa(c('deep'))} روز<br>میانگین اسکرول: ${sc.length?fa((f('screen')/sc.length).toFixed(1))+' ساعت':'ثبت نشده'}<br>ترید: ${fa(f('trades'))} معامله، شکستن قانون ${fa(c('broke'))} روز<br>جمع درصدهای سود/ضرر: <bdi>${fa(f('pl'))}</bdi><br>پست ${fa(f('post'))}، پیام ${fa(f('msg'))}، پیشنهاد ${fa(f('offer'))}</div>`}return h};
-const clients=()=>`<h2>مشتری‌ها</h2><input class="w" id="cn" placeholder="اسم مشتری یا کسب‌وکار"><label>تاریخ پیگیری<input type="date" id="cd"></label><button id="ac">ثبت مشتری</button>`+S.cl.map((c,i)=>`<div class="card"><b>${esc(c.n)}</b>${due().includes(c)?' <b style="color:var(--a)">وقت پیگیریه!</b>':''}<label><select data-cs="${i}">${['پیام دادم','در حال مذاکره','مشتری شد','رد کرد'].map((o,j)=>`<option value="${j}" ${c.s==j?'selected':''}>${o}</option>`).join('')}</select><input type="date" data-cd="${i}" value="${esc(c.date||'')}"><button data-rm="${i}">حذف</button></label></div>`).join('');
-const I=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-const IC={wake:'M12 3v3M4 18h16M7 18a5 5 0 0110 0M4 9l2 2M20 9l-2 2',move:'M3 12h4l3-8 4 16 3-8h4',deep:'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 2',recall:'M3 5h6a3 3 0 013 3v12a3 3 0 00-3-2H3zM21 5h-6a3 3 0 00-3 3v12a3 3 0 013-2h6z',bed:'M3 6v13M3 15h18v4M7 11h10a4 4 0 014 4'};
-const hero=()=>{let p=Math.min(100,Math.round(day/30*100));return `<header><h1>رشد <b>شخصی</b></h1><small>یاد بگیر • بساز • بهتر شو</small></header><div class="card hero"><div><h2>هدف ۳۰ روزه</h2><small>دیجی یاس رو راه بنداز و هر روز یه قدم جلو برو!</small></div><div class="ring" style="--p:${p}"><b>${fa(p)}٪</b><small>${fa(Math.min(day,30))} از ۳۰ روز</small></div></div>`};
-const stats=()=>`<h2>آمار سریع</h2><div class="card stats"><div><b>${fa(sum('post'))}</b>پست</div><div><b>${fa(sum('msg'))}</b>پیام</div><div><b>${fa(S.ideas.t.length+S.ideas.y.length+S.ideas.e.length)}</b>ایده</div><div><b>${fa(deep)}</b>دقیقه تمرکز</div></div><div class="card quote">قدم‌های کوچیک…<b>تغییرهای بزرگ!</b></div>`;
-const V={
-h:()=>{let g='';for(let i=0;i<30;i++){let k=key(new Date((num(S.start)+i)*864e5+432e5)),n=daily.filter(a=>S.d[k]?.[a[0]]).length;g+=`<i style="${n?`background:color-mix(in srgb,var(--g) ${n*20}%,var(--l))`:''};${i+1==day?'outline:2px solid var(--a)':''}">${fa(i+1)}</i>`}
-let c=k=>Object.values(S.d).filter(x=>x[k]).length;
-return `${hero()}<div class="card boss">${boss()}</div>${due().length?`<div class="card boss">${fa(due().length)} مشتری منتظر پیگیریه!</div>`:''}<h2>${cur==today?'امروز':'دیروز'}</h2>${chk(daily).replace(/data-k="(\w+)"([^>]*)>([^<]*)/g,(m,k,a,t)=>`data-k="${k}"${a}>${t}<span class="ic">${I(IC[k])}</span>`)}<div class="card">${count('screen',`اینستا+یوتوب (ساعت، سقف ${fa(cap)})`)}</div>${stats()}<h2>پیشرفت</h2><div class="card">${bar('روز کار عمیق',c('deep'),24)}${bar('شب گوشی کنار',c('bed'),22)}${bar('پست دیجی یاس',sum('post'),15)}${bar('پیام به مشتری',sum('msg'),40)}${bar('پیشنهاد قیمت',sum('offer'),3)}<div class="grid">${g}</div></div><h2>گزارش هفتگی</h2>${report()}<button id="ex">دانلود پشتیبان</button> <label>بازیابی پشتیبان<input type="file" id="im" accept=".json" class="w"></label>`},
-t:()=>`<h1>ترید</h1><h2>چک‌لیست قبل و بعد معامله</h2>${chk(trade)}${chk([['broke','امروز قانونم را شکستم']])}<div class="card">${count('trades','تعداد معامله')}${count('pl','سود/ضرر ٪')}</div><textarea data-k="note" placeholder="ژورنال: چرا وارد شدم، چه حسی داشتم">${esc(T().note||'')}</textarea>${ideas('t','ایده یا ستاپ ترید')}`,
-y:()=>`<h1>دیجی یاس</h1><div class="card">${count('post','پست امروز')}${count('msg','پیام امروز')}${count('offer','پیشنهاد قیمت')}</div>${chk([['y1','قلاب ۳ ثانیه اول نوشتم'],['y2','ساخت و ادیت'],['y3','منتشر کردم و کامنت‌ها را جواب دادم']])}${clients()}${ideas('y','مثلاً: قبل و بعد منوی دیجیتال')}`,
-e:()=>`<h1>پیج زبان</h1><div class="card">فعلاً سبک: هفته‌ای یک شورت. تمرکز اصلی دیجی یاس است.${count('en','ویدیوی منتشرشده امروز')}${count('views','ویو آن')}</div>${bar('کل ویدیوها',sum('en'),4)}${chk([['e1','قلاب اول ویدیو قوی است'],['e2','ویدیوی قبلی را بررسی کردم']])}${ideas('e','ایده ویدیوی زبان')}`};
-let p='h';function draw(){$('#v').innerHTML=(day>1?`<button data-day>${cur==today?'ویرایش دیروز':'برگشت به امروز'}</button>`:'')+V[p]();$('#n').innerHTML=[['h','خانه','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['t','ترید','M6 4v16M4 8h4v7H4zM17 3v17M15 6h4v9h-4z'],['y','دیجی یاس','M3 5h18v12H3zM8 21h8M12 17v4'],['e','زبان','M3 6h18v12H3zM10 9l5 3-5 3z']].map(([k,t,d])=>`<button data-p="${k}" class="${k==p?'on':''}">${I(d)}${t}</button>`).join('')}
-addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
-if(d.day!==undefined){cur=cur==today?yk:today;draw();return}
-if(b.id=='ac'){let n=$('#cn').value.trim();if(!n)return;S.cl.unshift({n,date:$('#cd').value,s:0})}
-else if(d.rm){if(!confirm('حذف شود؟'))return;S.cl.splice(d.rm,1)}
-else if(d.p){p=d.p;scrollTo(0,0)}else if(d.add){let x=$('#i').value.trim();if(!x)return;S.ideas[d.add].unshift({x,s:0})}
-else if(d.del){if(!confirm('حذف شود؟'))return;let[g,i]=d.del.split(':');S.ideas[g].splice(i,1)}
-else if(b.id=='ex'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='panel-backup.json';a.click();return}else return;save();draw()});
-addEventListener('change',async e=>{let t=e.target,d=t.dataset;
-if(t.id=='im'){try{let j=JSON.parse(await t.files[0].text());if(!j.start||!j.d||!j.ideas)throw 0;S=j;save();location.reload()}catch(x){alert('فایل پشتیبان درست نیست')}return}
-if(d.cs){S.cl[d.cs].s=+t.value}else if(d.cd){S.cl[d.cd].date=t.value}
-else if(d.st){let[g,i]=d.st.split(':');S.ideas[g][i].s=+t.value}else if(d.k){T()[d.k]=t.type=='checkbox'?t.checked:t.value}else return;save();draw()});
+const score=x=>n(x.com)+n(x.save)+n(x.share);
+function content(g){let lang=g=='e',list=S.ideas[g],best=list.filter(x=>score(x)).sort((a,b)=>score(b)-score(a))[0];
+return `<h1>${lang?'پیج زبان':'دیجی یاس'}</h1><div class="card">${lang?bar('ویدیوی لانگ (هفته‌ای ۱)',pub(g,'long'),4)+bar('شورت (هر ۳ روز ۱)',pub(g,'short'),10):bar('پست و ریلز (یک روز در میون)',pub(g),15)+bar('روز تعامل',Object.values(S.d).filter(x=>x.inter).length,30)+bar('روز استوری',Object.values(S.d).filter(x=>x.story).length,12)}${best?`<small>بیشترین تعامل: ${esc(best.title)}</small>`:''}</div>${lang?'':`<div class="card">${tick('day.inter',T().inter,'۱۵ دقیقه تعامل (کامنت و دایرکت)')}${tick('day.story',T().story,'استوری گذاشتم')}</div>`}<h2>ایده جدید</h2><input class="w" id="nt" placeholder="عنوان">${lang?'<select class="w" id="ny"><option value="short">شورت</option><option value="long">لانگ</option></select>':''}<button class="wide" id="addC" data-g="${g}">ثبت ایده</button>${list.map((x,i)=>{let b=`ideas.${g}.${i}.`;return `<details class="card" data-id="${g}${i}" ${open[g+i]?'open':''}><summary>${esc(x.title)} <small>• ${['ایده','در حال ساخت','منتشر شد'][x.s||0]}${lang?' • '+(x.type=='long'?'لانگ':'شورت'):''}</small></summary>${inp(b+'title',x.title,'عنوان')}${area(b+'hook',x.hook,'قلاب ۳ ثانیه اول')}${sel(b+'s',x.s||0,'وضعیت',[[0,'ایده'],[1,'در حال ساخت'],[2,'منتشر شد']])}${inp(b+'date',x.date,'تاریخ انتشار','date')}<div class="two">${numI(b+'view',x.view,'ویو')}${numI(b+'com',x.com,'کامنت')}${numI(b+'save',x.save,'سیو')}${numI(b+'share',x.share,'اشتراک')}</div>${SAVE}<button data-del="${g}.${i}">حذف</button></details>`}).join('')}`}
+function calendar(){let f=(d,o,c='persian')=>new Intl.DateTimeFormat('fa-IR-u-ca-'+c,o).format(d),base=new Date();base.setHours(12,0,0,0);
+let pd=d=>+en(f(d,{day:'numeric'})),d=new Date(base-(pd(base)-1)*864e5),off=(d.getDay()+1)%7,h=['ش','ی','د','س','چ','پ','ج'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off);
+do{h+=`<span class="${d.toDateString()==base.toDateString()?'on':''}">${f(d,{day:'numeric'})}<small>${d.getDate()}</small></span>`;d=new Date(+d+864e5)}while(pd(d)!=1);
+return `<h2>تقویم</h2><div class="card">${f(base,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<br><bdi dir="ltr">${base.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</bdi></div><div class="card cal">${h}</div>`}
+const DL=()=>[['wake',`تا ${gw()} بیدار شدم`],['move','۱۰ دقیقه حرکت تند'],['deep',`${fa(deep)} دقیقه کار عمیق`],['recall','۵ دقیقه توضیح از حفظ'],['bed',`گوشی کنار تا ${gs()}`]];
+const report=()=>{let h='';for(let i=0;i<=Math.floor((day-1)/7);i++){let a=Object.entries(S.d).filter(([k])=>Math.floor((num(k)-num(S.start))/7)==i).map(x=>x[1]),avg=v=>v.length?fa(v.reduce((p,x)=>p+x,0)/v.length):'—',tr=S.tr.filter(t=>t.res&&Math.floor((num(t.closed)-num(S.start))/7)==i);
+h+=`<div class="card"><b>هفته ${fa(i+1)}</b><br>کار عمیق: ${fa(a.filter(x=>x.deep).length)} روز<br>ورزش: ${fa(a.filter(x=>n(x.pull)>=10||n(x.push)>=10).length)} روز<br>میانگین خواب: ${avg(a.map(slept).filter(x=>x))} ساعت<br>میانگین اسکرول: ${avg(a.filter(x=>x.screen).map(x=>n(x.screen)))} ساعت<br>معامله: ${fa(tr.length)}</div>`}return h};
+function home(){let t=T(),done=DL().filter(a=>t[a[0]]).length,p=Math.min(100,Math.round(day/30*100)),sl=slept(t);
+let msg=!fit()?'اول ورزش! ترید تا اون موقع قفله 😤':n(t.screen)>cap?'از سقف اسکرول رد شدی. گوشی رو بذار کنار!':done==5?'امروز کامل بود. فردا هم همین.':`${fa(5-done)} کار مونده. پاشو!`;
+let g='';for(let i=0;i<30;i++){let k=key(new Date((num(S.start)+i)*864e5+432e5)),c=['wake','move','deep','recall','bed'].filter(a=>S.d[k]?.[a]).length;g+=`<i style="${c?`background:color-mix(in srgb,var(--g) ${c*20}%,var(--l))`:''};${i+1==day?'outline:2px solid var(--a)':''}">${fa(i+1)}</i>`}
+return `<header><h1 dir="ltr">Personal <b>Growth</b></h1><small dir="ltr">Learn • Create • Improve</small></header><div class="card hero"><div><h2>هدف ۳۰ روزه</h2><small>استمرار، تمرکز و انضباط</small></div><div class="ring" style="--p:${p}"><b>${fa(p)}٪</b><small>روز ${fa(day)}</small></div></div><div class="card boss">${msg}</div>
+<h2>امروز</h2><div class="card">${DL().map(([k,x])=>tick('day.'+k,t[k],x)).join('')}${numI('day.screen',t.screen,`اینستا+یوتوب امروز (ساعت، سقف ${fa(cap)})`)}${SAVE}</div>
+<h2>ورزش</h2><div class="card"><div class="two">${numI('day.pull',t.pull,'بارفیکس')}${numI('day.push',t.push,'شنا')}</div><small>${fit()?'✅ ترید باز است':'🔒 حداقل ۱۰ تا از یکی'}</small>${SAVE}</div>
+<h2>خواب</h2><div class="card"><div class="two">${inp('day.st',t.st,'دیشب خوابیدم','time')}${inp('day.wt',t.wt,'بیدار شدم','time')}${inp('goal.sleep',gs(),'هدف خواب','time')}${inp('goal.wake',gw(),'هدف بیداری','time')}</div><p>مدت خواب: ${sl?fa(sl)+' ساعت':'—'}</p>${SAVE}</div>
+<h2>پیشرفت</h2><div class="card">${bar('روز کار عمیق',Object.values(S.d).filter(x=>x.deep).length,24)}${bar('پست دیجی یاس',pub('y'),15)}${bar('ویدیوی زبان',pub('e'),14)}<div class="grid">${g}</div></div><h2>گزارش هفتگی</h2>${report()}<button class="wide" id="ex">دانلود پشتیبان</button><label>بازیابی پشتیبان<input type="file" id="im" accept=".json" class="w"></label>${calendar()}`}
+const ic={h:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',t:'M6 4v16M4 8h4v7H4zM17 3v17M15 6h4v9h-4z',y:'M3 5h18v12H3zM8 21h8M12 17v4',e:'M3 6h18v12H3zM10 9l5 3-5 3z'};
+let p='h',open={};
+function draw(){$('#v').innerHTML=p=='h'?home():p=='t'?trade():content(p);$('#n').innerHTML=[['h','خانه'],['t',fit()?'ترید':'ترید 🔒'],['y','دیجی یاس'],['e','زبان']].map(([k,t])=>`<button data-p="${k}" class="${k==p?'on':''}"><svg viewBox="0 0 24 24"><path d="${ic[k]}"/></svg>${t}</button>`).join('')}
+const toast=m=>{let t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1200)};
+function set(el){let path=el.dataset.b;if(!path)return;let v=el.type=='checkbox'?el.checked:el.value;
+if(path=='cap'){S.cap=v}else{let a=path.split('.'),k=a.pop(),o=a[0]=='day'?T():a.reduce((o,i)=>o[i],S);o[k]=v}
+save();let r=$('#rk');if(r)r.textContent=riskText()}
+addEventListener('input',e=>set(e.target));
+addEventListener('change',async e=>{let t=e.target;if(t.id=='im'){try{let j=JSON.parse(await t.files[0].text());if(!j.start||!j.d)throw 0;S=j;fix();save();location.reload()}catch(x){alert('فایل پشتیبان درست نیست')}return}set(t);if(t.type=='checkbox'){let y=scrollY;draw();scrollTo(0,y)}});
+addEventListener('toggle',e=>{let i=e.target.dataset?.id;if(i)open[i]=e.target.open},true);
+addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset,y=scrollY;
+if(d.p){p=d.p;y=0}
+else if(d.save!==undefined){save();toast('ذخیره شد ✓')}
+else if(b.id=='addT'){let x=S.draft;if(!fit()||stop())return;if(!x.sym){alert('نماد را بنویس');return}let full=CHK.every(c=>x[c[0]])&&!!x.reason&&risk(x)>0&&risk(x)<=1;if(!full&&!confirm('چک‌لیست ناقص است یا ریسک بالاتر از ۱٪ است. ناقص ثبت شود؟'))return;S.tr.push({...x,dir:x.dir||'L',feel:x.feel||'آروم',full,day:today,ct:Date.now()});S.draft={};toast('معامله ثبت شد ✓')}
+else if(d.close){let t=S.tr[d.close];if(!t.r||(t.r!='b'&&!n(t.pct))){alert('نتیجه و درصد را وارد کن');return}t.res=t.r;t.pct=Math.abs(n(t.pct));t.closed=today;t.ct=Date.now();toast('ثبت شد ✓')}
+else if(b.id=='addI'){let x=$('#ti').value.trim();if(!x)return;S.ideas.t.unshift({x});toast('ثبت شد ✓')}
+else if(b.id=='addC'){let x=$('#nt').value.trim();if(!x)return;S.ideas[d.g].push({title:x,s:0,type:$('#ny')?.value||'short'});toast('ثبت شد ✓')}
+else if(d.del){if(!confirm('حذف شود؟'))return;let[g,i]=d.del.split('.');S.ideas[g].splice(i,1);open={}}
+else if(b.id=='ex'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='growth-backup.json';a.click();return}
+else return;save();draw();scrollTo(0,y)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!=today)location.reload()});
 draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
